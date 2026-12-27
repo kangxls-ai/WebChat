@@ -1,0 +1,46 @@
+server:
+  port: 8080
+  address: 0.0.0.0
+  shutdown: graceful
+  servlet:
+    session:
+      timeout: 12h
+      cookie:
+        http-only: true
+        same-site: lax
+  tomcat:
+    threads:
+      max: 100
+      min-spare: 8
+    max-swallow-size: -1
+spring:
+  application:
+    name: WebChat
+  servlet:
+    multipart:
+      max-file-size: 1GB
+      max-request-size: 1025MB
+      file-size-threshold: 0B
+      location: ${chat.temp-dir:./data/temp}
+  datasource:
+    url: jdbc:h2:file:${chat.database-path:./data/database/chat};DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: ${CHAT_DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 8
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 1h
+chat:
+  admin-username: ${CHAT_ADMIN_USERNAME:admin}
+  admin-password: ${CHAT_ADMIN_PASSWORD:}
+  history-dir: ./data/histories
+  upload-dir: ./data/uploads
+  temp-dir: ./data/temp
+  history-max-bytes: 10485760
+  max-upload-bytes: 1073741824
+  max-parallel-uploads: 4
+  max-group-members: 50
+  force-history-writes: false

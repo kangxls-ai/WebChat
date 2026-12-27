@@ -1,0 +1,18 @@
+# 复制为 application.yml 后修改；启动脚本会自动加载 config/application.yml。
+# 相对路径以程序目录为基准。Windows 路径建议写 D:/chat-data/uploads。
+server:
+  port: 8080
+  address: 0.0.0.0
+chat:
+  admin-username: admin
+  admin-password: 'CHANGE-ME-before-starting'
+  database-path: ./data/database/chat
+  history-dir: ./data/histories
+  upload-dir: ./data/uploads
+  temp-dir: ./data/temp
+  history-max-bytes: 10485760
+  max-upload-bytes: 1073741824
+  max-parallel-uploads: 4
+  max-group-members: 50
+  # false：写入操作系统缓存后确认，性能优先；true：每条记录强制刷盘。
+  force-history-writes: false
